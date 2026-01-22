@@ -47,7 +47,12 @@ foreach (var finding in findings)
     Console.WriteLine($"[{finding.Severity}] {finding.Description}");
     Console.WriteLine($"  Location: {finding.Location}");
     
-    if (!string.IsNullOrEmpty(finding.CodeSnippet))
+    if (finding.HasCallChain)
+    {
+        Console.WriteLine($"  Call Chain: {finding.CallChain!.Nodes.Count} nodes");
+        Console.WriteLine(finding.CallChain!.ToDetailedDescription());
+    }
+    else if (!string.IsNullOrEmpty(finding.CodeSnippet))
     {
         Console.WriteLine($"  Code: {finding.CodeSnippet}");
     }
@@ -79,8 +84,13 @@ public class ScanFinding
     public Severity Severity { get; set; }     // Threat level
     public string Location { get; set; }       // Where in the code
     public string CodeSnippet { get; set; }    // IL instructions (optional)
+    public string RuleId { get; set; }         // Which rule triggered this
+    public bool HasCallChain { get; }          // Does this have a call chain?
+    public CallChain? CallChain { get; set; }  // Full attack path (if available)
 }
 ```
+
+See [Call Graph Analysis](Call-Graph-Analysis) for details on using call chains.
 
 ### Severity Levels
 
@@ -370,9 +380,9 @@ var results = modFiles.AsParallel()
 
 ## Next Steps
 
+- [Call Graph Analysis](Call-Graph-Analysis) - Learn about consolidated findings with attack paths
 - [Detection Rules](Detection-Rules) - Learn about all 17+ detection rules
 - [API Reference](API-Reference) - Detailed API documentation
-- [Platform Integration](Platform-Integration) - Integrate with your platform
 - [Contributing](Contributing) - Add new detection rules
 
 ## Common Questions

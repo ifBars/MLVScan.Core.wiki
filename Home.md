@@ -7,6 +7,7 @@ Welcome to the **MLVScan.Core** wiki! This is the comprehensive documentation fo
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Detection Rules](Detection-Rules)
+- [Call Graph Analysis](Call-Graph-Analysis)
 - [API Reference](API-Reference)
 - [Contributing](Contributing)
 
@@ -21,6 +22,7 @@ MLVScan.Core is a **platform-agnostic NuGet package** that provides deep IL (Int
 
 - **Platform Agnostic**: Works with any .NET platform
 - **17+ Detection Rules**: Identifies various malicious patterns
+- **Call Graph Analysis**: Consolidates findings with full attack path visibility
 - **Multi-Signal Detection**: Reduces false positives through contextual analysis
 - **Stream-Based Scanning**: Scan from files or memory streams
 - **Extensible Rule System**: Easy to add custom detection rules
@@ -33,6 +35,19 @@ var rules = RuleFactory.CreateDefaultRules();
 var scanner = new AssemblyScanner(rules);
 var findings = scanner.Scan("path/to/mod.dll");
 ```
+
+### Example Output
+
+```
+Detected high-risk DllImport of shell32.dll with suspicious function ShellExecuteEx - 
+Hidden in Southwards.ShellExecuteEx, invoked from: OnInitializeMelon
+
+Call chain:
+[ENTRY] NoMoreTrash.NoMoreTrashMod.OnInitializeMelon:150: Entry point calls ShellExecuteEx
+  -> [DECL] Southwards.ShellExecuteEx: P/Invoke declaration imports ShellExecuteEx from shell32.dll
+```
+
+See [Call Graph Analysis](Call-Graph-Analysis) for detailed documentation.
 
 ## 🏗️ Architecture
 
@@ -52,12 +67,18 @@ classDiagram
         +AddSignal()
         +GetRiskScore()
     }
+    class CallGraphBuilder {
+        +RegisterSuspiciousDeclaration()
+        +RegisterCallSite()
+        +BuildCallChainFindings()
+    }
     class MonoCecil {
         <<External Lib>>
     }
 
     AssemblyScanner --> IScanRule : Uses 17+ Rules
     AssemblyScanner --> SignalTracker : Tracks Context
+    AssemblyScanner --> CallGraphBuilder : Builds Call Chains
     AssemblyScanner ..> MonoCecil : Reads IL
     
     class Shell32Rule
