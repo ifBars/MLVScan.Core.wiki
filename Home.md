@@ -16,7 +16,7 @@ Welcome to the **MLVScan.Core** wiki! This is the comprehensive documentation fo
 MLVScan.Core is a **platform-agnostic NuGet package** that provides deep IL (Intermediate Language) analysis and malware detection capabilities for Unity mod assemblies. It's the shared scanning engine used across:
 
 - **[MLVScan](https://github.com/ifBars/MLVScan)** - MelonLoader plugin
-- **[MLVScanWeb](https://github.com/ifBars/MLVScanWeb)** - Blazor WebAssembly web application
+- **[MLVScanWeb](https://github.com/ifBars/MLVScan.Web)** - Blazor WebAssembly web application
 
 ## ✨ Key Features
 
