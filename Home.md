@@ -2,33 +2,38 @@
 
 Welcome to the **MLVScan.Core** wiki! This is the comprehensive documentation for the cross-platform scanning engine that powers the MLVScan ecosystem.
 
-## 📚 Table of Contents
+## Table of Contents
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Detection Rules](Detection-Rules)
 - [Call Graph Analysis](Call-Graph-Analysis)
+- [Data Flow Analysis](Data-Flow-Analysis)
 - [API Reference](API-Reference)
 - [Contributing](Contributing)
 
-## 🔍 What is MLVScan.Core?
+## What is MLVScan.Core?
 
 MLVScan.Core is a **platform-agnostic NuGet package** that provides deep IL (Intermediate Language) analysis and malware detection capabilities for Unity mod assemblies. It's the shared scanning engine used across:
 
 - **[MLVScan](https://github.com/ifBars/MLVScan)** - MelonLoader plugin
 - **[MLVScanWeb](https://github.com/ifBars/MLVScan.Web)** - Blazor WebAssembly web application
 
-## ✨ Key Features
+## Key Features
 
 - **Platform Agnostic**: Works with any .NET platform
 - **17+ Detection Rules**: Identifies various malicious patterns
 - **Call Graph Analysis**: Consolidates findings with full attack path visibility
+- **Data Flow Analysis**: Tracks data movement to detect multi-step attacks
+  - Single-method and cross-method data flow tracking
+  - 7 recognized attack patterns (download-and-execute, data exfiltration, etc.)
+  - Parameter passing and return value tracking
 - **Multi-Signal Detection**: Reduces false positives through contextual analysis
 - **Stream-Based Scanning**: Scan from files or memory streams
 - **Extensible Rule System**: Easy to add custom detection rules
 - **Zero Dependencies on Game Frameworks**: Pure IL analysis with Mono.Cecil
 
-## 🚀 Quick Usage
+## Quick Usage
 
 ```csharp
 var rules = RuleFactory.CreateDefaultRules();
@@ -49,7 +54,21 @@ Call chain:
 
 See [Call Graph Analysis](Call-Graph-Analysis) for detailed documentation.
 
-## 🏗️ Architecture
+**Data Flow Analysis Example:**
+
+```
+[CRITICAL] Suspicious data flow: Downloads data from network, processes it, and executes as a program
+
+Data Flow Chain (Confidence: 90%):
+  [SOURCE] WebClient.DownloadData → byte[]/string (network data)
+  → [TRANSFORM] Convert.FromBase64String → byte[] (decoded)
+  → [SINK] File.WriteAllBytes → Writes to file
+  → [SINK] Process.Start → Executes process
+```
+
+See [Data Flow Analysis](Data-Flow-Analysis) for detailed documentation.
+
+## Architecture
 
 ```mermaid
 classDiagram
@@ -90,7 +109,7 @@ classDiagram
     IScanRule <|-- Base64Rule
 ```
 
-## 📦 What's Included
+## What's Included
 
 ### Detection Rules (17+)
 
@@ -103,12 +122,12 @@ classDiagram
 | COMReflectionAttackRule | Critical | COM-based attacks |
 | ...and more | | See [Detection Rules](Detection-Rules) |
 
-## 🔗 NuGet Package
+## NuGet Package
 
 - **Package Name**: `MLVScan.Core`
 - **Repository**: [github.com/ifBars/MLVScan.Core](https://github.com/ifBars/MLVScan.Core)
 - **NuGet**: [nuget.org/packages/MLVScan.Core](https://www.nuget.org/packages/MLVScan.Core)
 
-## 📄 License
+## License
 
 GPL-3.0-or-later

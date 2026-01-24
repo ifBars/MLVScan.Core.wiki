@@ -90,7 +90,13 @@ public class ScanFinding
 }
 ```
 
-See [Call Graph Analysis](Call-Graph-Analysis) for details on using call chains.
+**Note**: `AssemblyScanner` automatically includes:
+- Traditional rule-based detection
+- Call graph analysis for attack path visibility
+- Data flow analysis for multi-step attack pattern recognition
+
+See [Call Graph Analysis](Call-Graph-Analysis) for details on using call chains.  
+See [Data Flow Analysis](Data-Flow-Analysis) for details on data flow tracking.
 
 ### Severity Levels
 
@@ -380,6 +386,7 @@ var results = modFiles.AsParallel()
 
 ## Next Steps
 
+- [Data Flow Analysis](Data-Flow-Analysis) - Learn about data flow tracking and attack pattern recognition
 - [Call Graph Analysis](Call-Graph-Analysis) - Learn about consolidated findings with attack paths
 - [Detection Rules](Detection-Rules) - Learn about all 17+ detection rules
 - [API Reference](API-Reference) - Detailed API documentation
