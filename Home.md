@@ -1,6 +1,6 @@
-# MLVScan.Core Wiki
+# MLVScan.Core Wiki - DEPRECATED
 
-Welcome to the **MLVScan.Core** wiki! This is the comprehensive documentation for the cross-platform scanning engine that powers the MLVScan ecosystem.
+**WARNING:** This wiki has been superseded by the [docfx site](https://mlvscan.com/docs/reference/core/guides/using-mlvscan-core) and [mlvscan.com/docs/libraries/core](https://mlvscan.com/docs/libraries/core)
 
 ## Table of Contents
 
